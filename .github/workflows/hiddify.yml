@@ -1,0 +1,16 @@
+name: Hiddify Server
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Install Hiddify
+      run: |
+        sudo apt update
+        sudo apt install -y curl
+        bash <(curl -fsSL https://raw.githubusercontent.com/hiddify/hiddify-manager/main/common/download_install.sh)
